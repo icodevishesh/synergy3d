@@ -80,6 +80,7 @@ export const Footer: React.FC = () => {
             <li><Link href="/contact-details" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Contact details</Link></li>
             <li><a href="https://synergy.greatlab.io" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Customer Portal</a></li>
             <li><Link href="/heartland-direct-lab" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Heartland Direct Lab</Link></li>
+            <li><Link href="/workshop-survey" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Workshop Survey</Link></li>
           </ul>
         </div>
       </div>

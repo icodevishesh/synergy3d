@@ -247,6 +247,11 @@ export const SEO_METADATA: Record<string, SEOData> = {
     description: "Join Synergy 3D's growing digital dental lab in New York. Explore dental technician and lab career openings and apply online today. Start your journey.",
     keywords: ["dental lab careers","dental lab jobs New York","dental technician jobs","digital dental lab careers","join dental lab team","apply dental lab"]
   },
+  '/workshop-survey': {
+    title: "Dental Events Survey | Help Shape Synergy 3D Workshops",
+    description: "Tell Synergy 3D where, when and what kind of dental events and hands-on workshops you'd love to attend. A quick 2-minute survey for American dentists.",
+    keywords: ["dental events survey","dental workshop survey","dental CE events","hands-on dental workshop","Synergy 3D events","dentist study club"]
+  },
 };
 
 export function getMetadataForPath(path: string): Metadata {

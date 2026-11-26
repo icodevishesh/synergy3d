@@ -91,6 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.64,
     },
+    {
+      url: `${BASE_URL}/workshop-survey`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.64,
+    },
   ];
 
   // 2. Product Pages (Dynamic from products data)

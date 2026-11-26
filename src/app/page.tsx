@@ -230,7 +230,7 @@ export default function Home() {
         <div className="relative z-10 flex flex-col items-center max-w-[900px]">
           <div className="inline-flex items-center gap-2 bg-[#3A5486] border border-blue-glow/35 text-blue-glow text-[10px] font-semibold tracking-widest uppercase px-4.5 py-1 rounded-full mb-8 backdrop-blur-md animate-fade-up">
             <span className="w-1.5 h-1.5 bg-blue-glow rounded-full animate-pulse-custom" />
-            New York's Premier Digital Dental Lab
+            New York&apos;s Premier Digital Dental Lab
           </div>
           <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl font-bold tracking-tight text-white mb-6 leading-[1.04] drop-shadow-md">
             Your one-stop<br />digital <em className="italic text-blue-glow font-normal">dental lab.</em>
@@ -751,7 +751,7 @@ export default function Home() {
               3 ways to get started.
             </h2>
             <p className="text-md text-muted-dark leading-relaxed">
-              Whether you're a solo practitioner or a national DSO, we have a<br/>model built for you.
+              Whether you&apos;re a solo practitioner or a national DSO, we have a<br/>model built for you.
             </p>
           </div>
 
