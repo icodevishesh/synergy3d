@@ -38,6 +38,7 @@ const initialForm: FormData = {
 export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: controlledOnClose }: UPSShippingModalProps) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const [step, setStep] = useState<'select' | 'warning' | 'form'>('select');
+  const [showWarningModal, setShowWarningModal] = useState(false);
   const [form, setForm] = useState<FormData>(initialForm);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -46,6 +47,7 @@ export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: co
   useEffect(() => {
     const handleOpen = () => {
       setStep('select');
+      setShowWarningModal(false);
       setInternalIsOpen(true);
       document.body.style.overflow = "hidden";
     };
@@ -61,6 +63,25 @@ export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: co
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleOpenWarning = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setError(null);
+
+    // Basic validation before showing warning modal
+    if (!form.practiceName || !form.email || !form.address || 
+        !form.city || !form.state || !form.zip || !form.weight) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+
+    setShowWarningModal(true);
+  };
+
+  const handleConfirmSubmit = () => {
+    setShowWarningModal(false);
+    handleSubmit();
   };
 
   const handleSubmit = async () => {
@@ -102,6 +123,7 @@ export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: co
     setForm(initialForm);
     setSuccess(null);
     setError(null);
+    setShowWarningModal(false);
     setInternalIsOpen(false);
     document.body.style.overflow = "";
     if (controlledOnClose) {
@@ -411,9 +433,10 @@ export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: co
 
             {/* Submit */}
             <button
-              onClick={handleSubmit}
+              type="button"
+              onClick={handleOpenWarning}
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors mt-2"
+              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors mt-2 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -435,6 +458,67 @@ export default function UPSShippingModal({ isOpen: controlledIsOpen, onClose: co
           </div>
         )}
       </div>
+
+      {/* Warning Popup Modal */}
+      {showWarningModal && (
+        <div 
+          className="fixed inset-0 z-[5010] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowWarningModal(false);
+          }}
+        >
+          <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl p-6 text-gray-900 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex justify-between items-start mb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-gray-900">Important Notice</h3>
+                  <p className="text-[11px] text-gray-500">Please review before generating label</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowWarningModal(false)}
+                className="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer p-1"
+                aria-label="Close"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="bg-amber-50 border border-amber-200/80 rounded-xl p-3.5 my-6">
+              <p className="text-sm text-amber-700 leading-relaxed font-medium">
+                A new shipping label must be generated for every shipment. Do not reuse previously generated shipping labels. Reusing a shipping label may result in carrier penalties or additional fees. Any such fees charged to us due to label reuse will unfortunately be passed on to you.<br /><br />
+
+                Please ensure a new label is requested each time you ship a case.
+              </p>
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => setShowWarningModal(false)}
+                className="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-xl text-xs border border-gray-200 transition-colors flex items-center justify-center cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmSubmit}
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl text-xs transition-colors flex items-center justify-center cursor-pointer shadow-sm"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
