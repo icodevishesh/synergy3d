@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import axios from "axios";
 import { Resend } from "resend";
 import { connectToDatabase } from "@/lib/db";
 import Callback from "@/models/Callback";
@@ -52,6 +53,38 @@ export async function POST(req: NextRequest) {
     }
     if (phone && phone.trim() !== "") {
       queryConditions.push({ phone });
+    }
+
+    // Dental pulse API call
+    let dentalPulseStatus: number | null = null;
+    try {
+      const response = await axios.post(
+        "https://api.dentalpulseai.com/api/v1/public/leads/ingest/ab2bb925-d578-450b-8a0f-9c3deae6950e",
+        {
+          full_name: `${firstName} ${lastName}`,
+          company_name: practice,
+          email,
+          phone,
+          city: "",
+          state,
+          zip_code: "",
+        },
+        {
+          headers: {
+            "X-Ingest-Key": process.env.DENTAL_PULSE_API_KEY,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      dentalPulseStatus = response.status;
+      console.log("Dental Pulse API status:", dentalPulseStatus, response.data);
+    } catch (dpError: any) {
+      dentalPulseStatus = dpError?.response?.status ?? null;
+      console.error(
+        "Dental Pulse API error:",
+        dentalPulseStatus,
+        dpError?.response?.data || dpError?.message
+      );
     }
 
     const already = queryConditions.length > 0
@@ -201,6 +234,7 @@ export async function POST(req: NextRequest) {
       success: true,
       message: "Callback request processed successfully",
       id: callback._id,
+      dentalPulseStatus,
     });
   } catch (error: any) {
     console.error("Callback route error:", error);
