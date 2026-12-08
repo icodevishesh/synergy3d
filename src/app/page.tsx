@@ -104,19 +104,19 @@ const renderProductCard = (p: any, isCarousel = false) => {
   return (
     <div key={p.id} className={`bg-blue-pale/40 border border-blue-200/50 rounded-xl overflow-hidden hover:shadow-premium hover:-translate-y-1.5 hover:bg-blue-pale/60 hover:border-blue-300/80 transition-all duration-300 flex flex-col group ${isCarousel ? 'w-[280px] shrink-0 snap-start scroll-mx-8' : 'w-full'}`}>
       {/* Image/Drawing Box */}
-      <div className="aspect-[4/2.5] bg-gradient-to-b from-white to-blue-pale/35 border-b border-blue-200/50 flex flex-col items-center justify-center relative p-4">
+      <div className="aspect-square bg-[#cfcfd1] border-b border-blue-200/50 relative overflow-hidden">
         {/* Top right indicator badge */}
-        <div className="absolute top-4 right-4">
+        <div className="absolute top-4 right-4 z-10">
           <div className="w-8 h-8 rounded-full border border-blue-default/20 bg-white text-blue-default flex items-center justify-center hover:bg-blue-default hover:text-white hover:border-blue-default transition-all duration-300 shadow-sm">
             <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
           </div>
         </div>
         {/* Product image */}
-        <div className="flex-grow flex items-center justify-center mt-2 relative w-full">
-          <Image src={p.img} alt={p.name} fill className="object-contain" sizes={isCarousel ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, 50vw"} />
+        <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
+          <Image src={p.img} alt={p.name} fill className="object-cover" sizes={isCarousel ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, 50vw"} />
         </div>
         {/* Subtitle label */}
-        <span className="text-[10px] font-bold tracking-[0.2em] text-blue-default/45 uppercase mt-2">{p.label}</span>
+        <span className="absolute bottom-3 left-3 z-10 text-[10px] font-bold tracking-[0.2em] text-blue-default/70 uppercase bg-white/80 backdrop-blur-xs rounded-full px-2.5 py-1">{p.label}</span>
       </div>
 
       {/* Info Box */}

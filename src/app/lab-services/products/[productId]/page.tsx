@@ -144,13 +144,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const renderVisual = () => {
     const img = PRODUCT_IMAGES[product.id];
     if (!img) return null;
-    return <Image src={img} alt={product.name} fill className="object-contain p-12 z-10" sizes="(max-width: 1024px) 100vw, 50vw" />;
+    return <Image src={img} alt={product.name} fill className="object-cover z-10" sizes="(max-width: 1024px) 100vw, 50vw" />;
   };
 
   const getSmallVisual = (rid: string) => {
     const img = PRODUCT_IMAGES[rid];
     if (!img) return null;
-    return <Image src={img} alt={rid} fill className="object-contain p-2" sizes="56px" />;
+    return <Image src={img} alt={rid} fill className="object-cover" sizes="56px" />;
   };
 
   const renderRelatedCard = (rid: string, isCarousel = false) => {
@@ -165,13 +165,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           isCarousel ? 'w-[260px] shrink-0 snap-start scroll-mx-8' : 'w-full'
         }`}
       >
-        <div className="aspect-[4/3] w-full bg-gray-50 border border-border-light rounded-xl flex items-center justify-center relative overflow-hidden p-2 shrink-0">
+        <div className="aspect-square w-full bg-[#cfcfd1] border border-border-light rounded-xl flex items-center justify-center relative overflow-hidden shrink-0">
           {img && (
             <Image
               src={img}
               alt={rp.name}
               fill
-              className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+              className="object-cover group-hover:scale-105 transition-transform duration-300"
               sizes={isCarousel ? "(max-width: 768px) 100vw, 33vw" : "(max-width: 768px) 100vw, 33vw"}
             />
           )}
@@ -236,8 +236,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         <div className="max-w-[1140px] mx-auto px-8 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
           
           {/* Dynamic SVG Blueprint */}
-          <div className="block md:sticky top-8 md:top-28 bg-gray-50 border border-border-light rounded-[24px] aspect-square flex items-center justify-center p-12 overflow-hidden relative shadow-sm shrink-0 w-full">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(224,234,255,0.6)_0%,transparent_70%)] pointer-events-none" />
+          <div className="block md:sticky top-8 md:top-28 bg-[#cfcfd1] border border-border-light rounded-[24px] aspect-square flex items-center justify-center overflow-hidden relative shadow-sm shrink-0 w-full">
             <div className="relative z-10 w-full h-full">{renderVisual()}</div>
           </div>
 

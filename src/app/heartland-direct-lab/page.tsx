@@ -940,14 +940,13 @@ export default function CallbackPage() {
                     <Link href={prod.href} className="absolute inset-0 z-10" aria-label={`View ${prod.name}`} />
                     
                     {/* Product Image */}
-                    <div className="aspect-[4/3] bg-gradient-to-b from-white to-blue-pale/35 border-b border-blue-200/50 flex items-center justify-center p-4 relative overflow-hidden shrink-0">
-                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(224,234,255,0.5)_0%,transparent_75%)]" />
-                      <div className="w-full h-full relative transition-transform duration-300 group-hover:scale-105">
+                    <div className="aspect-square bg-[#cfcfd1] border-b border-blue-200/50 relative overflow-hidden shrink-0">
+                      <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-105">
                         <Image
                           src={prod.img}
                           alt={prod.name}
                           fill
-                          className="object-contain p-2"
+                          className="object-cover"
                           sizes="(max-width: 640px) 100vw, 33vw"
                         />
                       </div>
