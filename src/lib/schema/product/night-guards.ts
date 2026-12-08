@@ -13,12 +13,12 @@ export const nightGuard = {
       "brand": { "@type": "Brand", "name": "Synergy 3D" },
       "manufacturer": { "@id": "https://synergy3d.net/#organization" },
       "isRelatedTo": [
-        { "@id": "https://synergy3d.net/products/pfm-crowns#product" },
+        { "@id": "https://synergy3d.net/products/zirconia-crowns#product" },
         { "@id": "https://synergy3d.net/products/printed-models-dies#product" },
         { "@id": "https://synergy3d.net/products/surgical-guides#product" }
       ],
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Turnaround", "value": "3–5 Business Days" },
+        { "@type": "PropertyValue", "name": "Turnaround", "value": "Call for Turnaround Time" },
         { "@type": "PropertyValue", "name": "Material", "value": "Hard Acrylic / Dual-Lam" },
         { "@type": "PropertyValue", "name": "Arch", "value": "Upper or Lower" },
         { "@type": "PropertyValue", "name": "Thickness", "value": "2mm / 3mm / 4mm" }

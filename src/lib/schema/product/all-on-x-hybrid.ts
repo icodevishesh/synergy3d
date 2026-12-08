@@ -19,7 +19,7 @@ export const allOnXHybridSchema =
         { "@id": "https://synergy3d.net/products/e-max-restorations#product" }
       ],
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Turnaround", "value": "7–10 Business Days" },
+        { "@type": "PropertyValue", "name": "Turnaround", "value": "Call for Turnaround Time" },
         { "@type": "PropertyValue", "name": "Framework", "value": "Ti-bar + Zirconia" },
         { "@type": "PropertyValue", "name": "Arch Options", "value": "All-on-4, All-on-6" },
         { "@type": "PropertyValue", "name": "Connection", "value": "All Major Systems" }

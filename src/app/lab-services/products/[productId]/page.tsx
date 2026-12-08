@@ -13,7 +13,6 @@ import { fullContourZirconia } from '@/lib/schema/product/full-contour-zirconia'
 import { millableFlexiblePartials } from '@/lib/schema/product/millable-flexible-partials';
 import { nightGuard } from '@/lib/schema/product/night-guards';
 import { partialMetalFramework } from '@/lib/schema/product/partial-metal-framework';
-import { pfmCrownsSchema } from '@/lib/schema/product/pfm-crown';
 import { porcelainFusedToZirconia } from '@/lib/schema/product/porcelain-fused-to-zirconia';
 import { processImplantAcrylicDenture } from '@/lib/schema/product/process-implant-acrylic-denture';
 import { screwRetainedBridge } from '@/lib/schema/product/screw-retained-bridge';
@@ -41,7 +40,6 @@ const productSchemas: Record<string, any> = {
   'millable-flexible-partials': millableFlexiblePartials,
   'night-guards': nightGuard,
   'partial-metal-framework': partialMetalFramework,
-  'pfm-crowns': pfmCrownsSchema,
   'porcelain-fused-to-zirconia': porcelainFusedToZirconia,
   'process-implant-acrylic-denture': processImplantAcrylicDenture,
   'screw-retained-bridge': screwRetainedBridge,
@@ -62,7 +60,6 @@ const productSchemas: Record<string, any> = {
 import imgZirconia from '@/app/assets/products/zirconia-crown.png';
 import imgAllOnX from '@/app/assets/products/all-on-x-hybrid.png';
 import imgEmax from '@/app/assets/products/emax-restoration.png';
-import imgPFM from '@/app/assets/products/pmf.png';
 import imgSurgical from '@/app/assets/products/surgical-guides.png';
 import imgNightGuard from '@/app/assets/products/night-gaurds.png';
 import imgModels from '@/app/assets/products/printed-models.png';
@@ -94,7 +91,6 @@ const PRODUCT_IMAGES: Record<string, StaticImageData> = {
   'zirconia-crowns': imgZirconia,
   'all-on-x-hybrids': imgAllOnX,
   'e-max-restorations': imgEmax,
-  'pfm-crowns': imgPFM,
   'surgical-guides': imgSurgical,
   'night-guards': imgNightGuard,
   'printed-models-dies': imgModels,

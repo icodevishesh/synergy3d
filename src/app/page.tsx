@@ -10,7 +10,6 @@ import imgAllOnX from '@/app/assets/products/all-on-x-hybrid.png';
 import imgEmax from '@/app/assets/products/emax-restoration.png';
 import imgNightGuard from '@/app/assets/products/night-gaurds.png';
 import imgSurgicalGuide from '@/app/assets/products/surgical-guides.png';
-import imgPFM from '@/app/assets/products/pmf.png';
 import imgModels from '@/app/assets/products/printed-models.png';
 import scanner from '@/app/assets/icons/scanner.png';
 import design from '@/app/assets/icons/design.png';
@@ -88,16 +87,6 @@ const allProducts = [
     linkText: 'Explore →',
     linkUrl: '/lab-services/products/surgical-guides',
     img: imgSurgicalGuide,
-  },
-  {
-    id: 'pfm-crowns',
-    name: 'PFM Crowns',
-    cat: 'Ceramics',
-    label: 'PFM CROWN',
-    desc: 'Porcelain-fused-to-metal crowns offering durable strength with excellent aesthetics.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/pfm-crowns',
-    img: imgPFM,
   },
   {
     id: 'printed-models-dies',

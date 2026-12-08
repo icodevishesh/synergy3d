@@ -18,7 +18,7 @@ export const surgicalGuide = {
         { "@id": "https://synergy3d.net/products/zirconia-crowns#product" }
       ],
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Turnaround", "value": "3–5 Business Days" },
+        { "@type": "PropertyValue", "name": "Turnaround", "value": "Call for Turnaround Time" },
         { "@type": "PropertyValue", "name": "Planning", "value": "CBCT + IOS Required" },
         { "@type": "PropertyValue", "name": "Guide Type", "value": "Fully / Pilot / Open" },
         { "@type": "PropertyValue", "name": "Compatibility", "value": "All Major Systems" }

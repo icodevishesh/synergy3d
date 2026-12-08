@@ -10,7 +10,6 @@ import { PRODUCTS } from '@/data/products';
 import imgZirconia from '@/app/assets/products/zirconia-crown.png';
 import imgAllOnX from '@/app/assets/products/all-on-x-hybrid.png';
 import imgEmax from '@/app/assets/products/emax-restoration.png';
-import imgPFM from '@/app/assets/products/pmf.png';
 import imgSurgical from '@/app/assets/products/surgical-guides.png';
 import imgNightGuard from '@/app/assets/products/night-gaurds.png';
 import imgModels from '@/app/assets/products/printed-models.png';
@@ -53,7 +52,6 @@ export default function ProductsPage() {
     { id: 'dental-implant-restoration', filterCat: 'implants', label: 'Implant Solutions', desc: 'Screw-retained and cement-retained implant crowns on Ti-base or custom abutments. Sub-30µm fit, delivered in 5 business days.', img: imgDentalImplantRestoration },
     { id: 'all-on-x-hybrids', filterCat: 'implants', label: 'Implant Solutions', desc: 'Full-arch implant restorations — All-on-4, All-on-6, and custom hybrid frameworks.', img: imgAllOnX },
     { id: 'e-max-restorations', filterCat: 'crowns', label: 'Ceramics', desc: 'Lithium disilicate for unmatched translucency and strength in anterior and posterior cases.', img: imgEmax },
-    { id: 'pfm-crowns', filterCat: 'crowns', label: 'Ceramics', desc: 'Porcelain-fused-to-metal crowns offering durable strength with excellent aesthetics.', img: imgPFM },
     { id: 'surgical-guides', filterCat: 'implants', label: 'Implant Solutions', desc: 'CBCT-based digitally planned implant surgical guides for precise, predictable placement.', img: imgSurgical },
     { id: 'night-guards', filterCat: 'removables', label: 'Digital Removables', desc: 'Custom-milled hard and soft night guards for bruxism and TMJ protection.', img: imgNightGuard },
     { id: 'printed-models-dies', filterCat: 'appliances', label: 'Models & Dies', desc: 'High-accuracy 3D-printed study models and working dies for planning and fabrication.', img: imgModels },

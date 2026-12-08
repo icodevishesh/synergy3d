@@ -56,7 +56,6 @@ export const Footer: React.FC = () => {
             <li><Link href="/lab-services/products/zirconia-crowns" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Zirconia Crowns</Link></li>
             <li><Link href="/lab-services/products/all-on-x-hybrids" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">All-on-X Hybrids</Link></li>
             <li><Link href="/lab-services/products/e-max-restorations" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">e.max Restorations</Link></li>
-            <li><Link href="/lab-services/products/pfm-crowns" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">PFM Crowns</Link></li>
             <li><Link href="/lab-services/products/surgical-guides" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Surgical Guides</Link></li>
             <li><Link href="/lab-services/products/night-guards" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Night Guards</Link></li>
             <li><Link href="/lab-services/products/printed-models-dies" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Printed Models & Dies</Link></li>

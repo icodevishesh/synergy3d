@@ -18,7 +18,7 @@ export const dentalImplantRestorationSchema = {
         { "@id": "https://synergy3d.net/products/zirconia-crowns#product" }
       ],
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Turnaround", "value": "5 Business Days" },
+        { "@type": "PropertyValue", "name": "Turnaround", "value": "Call for Turnaround Time" },
         { "@type": "PropertyValue", "name": "Fit Accuracy", "value": "Sub-30µm" },
         { "@type": "PropertyValue", "name": "Material", "value": "Zirconia / Titanium / E.max" },
         { "@type": "PropertyValue", "name": "Retention", "value": "Screw or Cement" }

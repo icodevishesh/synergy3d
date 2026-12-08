@@ -16,11 +16,10 @@ export const eMaxRestorationSchema = {
       "manufacturer": { "@id": "https://synergy3d.net/#organization" },
       "isRelatedTo": [
         { "@id": "https://synergy3d.net/products/zirconia-crowns#product" },
-        { "@id": "https://synergy3d.net/products/pfm-crowns#product" },
         { "@id": "https://synergy3d.net/products/all-on-x-hybrids#product" }
       ],
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "Turnaround", "value": "5 Business Days" },
+        { "@type": "PropertyValue", "name": "Turnaround", "value": "Call for Turnaround Time" },
         { "@type": "PropertyValue", "name": "Material", "value": "IPS e.max CAD" },
         { "@type": "PropertyValue", "name": "Flexural Strength", "value": "≥ 400 MPa" },
         { "@type": "PropertyValue", "name": "Shade System", "value": "VITA / Bleach" }

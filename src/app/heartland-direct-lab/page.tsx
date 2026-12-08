@@ -18,7 +18,7 @@ const FEATURED_PRODUCTS = [
     cat: 'Crown & Bridge',
     desc: 'Full-contour and layered zirconia with natural aesthetics, high flexural strength, and sub-30µm margin fit.',
     img: imgZirconia,
-    turnaround: '5 Days',
+    turnaround: 'Call for Turnaround Time',
     href: '/lab-services/products/zirconia-crowns',
   },
   {
@@ -27,7 +27,7 @@ const FEATURED_PRODUCTS = [
     cat: 'Implant Solutions',
     desc: 'Custom abutments, screw-retained crowns, and verified emergence profiles planned for all major implant systems.',
     img: imgDentalImplantRestoration,
-    turnaround: '5 Days',
+    turnaround: 'Call for Turnaround Time',
     href: '/lab-services/products/dental-implant-restoration',
   },
   {
@@ -36,7 +36,7 @@ const FEATURED_PRODUCTS = [
     cat: 'Implant Solutions',
     desc: 'Full-arch fixed zirconia and titanium bar-supported restorations planned directly from your digital scan.',
     img: imgAllOnX,
-    turnaround: '7–10 Days',
+    turnaround: 'Call for Turnaround Time',
     href: '/lab-services/products/all-on-x-hybrids',
   },
 ];

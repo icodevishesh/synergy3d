@@ -37,11 +37,6 @@ export const SEO_METADATA: Record<string, SEOData> = {
     description: "Premium e.max lithium disilicate crowns, veneers & onlays from Synergy 3D's ceramic dental lab. Unmatched aesthetics, precise fit, 5-day delivery.",
     keywords: ["e.max crowns dental lab","emax crown","e max dental crown","lithium disilicate restorations","ceramic dental lab","anterior aesthetics"]
   },
-  '/lab-services/products/pfm-crowns': {
-    title: "Porcelain Fused to Metal (PFM) Crowns Lab | Synergy 3D",
-    description: "Durable porcelain-fused-to-metal crowns & PFM bridges from Synergy 3D dental lab. Proven strength with excellent aesthetics. Send your case today.",
-    keywords: ["porcelain fused to metal crowns","PFM crowns dental lab","PFM bridge","crown and bridge dental lab","dental crown laboratory","durable restorations"]
-  },
   '/lab-services/products/surgical-guides': {
     title: "Dental Surgical Guides Lab | CBCT-Planned | Synergy 3D",
     description: "CBCT-based, digitally planned surgical guides for precise implant placement. Partner with Synergy 3D's implant surgical guide lab. Upload your scan now.",
