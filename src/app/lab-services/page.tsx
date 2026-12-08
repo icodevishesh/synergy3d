@@ -29,7 +29,7 @@ import imgPorcelainFusedToZirconia from '@/app/assets/products/Porcelain-Fused-t
 import imgMillableFlexiblePartials from '@/app/assets/products/rpd_flexi_poster.png';
 import imgScrewmentableCrownAbutmentWithScrewChannelCrown from '@/app/assets/products/new-screwmentable-crown-poster-1.png';
 import imgZirconiaScrewRetainedCrownWithTiBase from '@/app/assets/products/zirconia_screw_retained_crown_w_ti_base_poster-1.png';
-import imgFlexiblePartials from '@/app/assets/products/rpd_flexi_poster.png';
+import imgFlexiblePartials from '@/app/assets/products/rpd_flexi_poster (1).png';
 import imgZirconiaHybrid from '@/app/assets/products/zirconia_hybrid_poster.png';
 import imgScrewRetainedBridge from '@/app/assets/products/updated_screw_retained_bridge_poster.png';
 import imgTemporaryBridge from '@/app/assets/products/updated_temporary_bridge_poster.png';
