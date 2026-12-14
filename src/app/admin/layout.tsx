@@ -35,7 +35,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span className="text-[10px] font-bold uppercase tracking-widest text-blue-glow">
                 Admin Panel
               </span>
-              <Image src={logo} alt="SYNERGY 3D" width={200} height={60} />
+              <Image src={logo} alt="SYNERGY 3D" width={200} height={23} />
             </div>
 
             <div className="flex items-center gap-3">

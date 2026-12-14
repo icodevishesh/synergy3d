@@ -33,6 +33,8 @@ type FormFields = {
   phone: string;
   email: string;
   state: string;
+  city: string;
+  zipCode: string;
   callTime: string;
   notes: string;
 };
@@ -41,6 +43,7 @@ type FieldErrors = Partial<Record<keyof FormFields | 'helpWith', string>>;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_REGEX = /^[\d\s()+.-]+$/;
+const ZIP_REGEX = /^\d{5}(-\d{4})?$/;
 
 // Accepts US numbers: 10 digits, or 11 digits starting with country code 1.
 // Area code and exchange code cannot start with 0 or 1.
@@ -65,6 +68,9 @@ function validate(form: FormFields, helpWith: string[]): FieldErrors {
   else if (!EMAIL_REGEX.test(form.email.trim())) errors.email = 'Enter a valid email address.';
 
   if (!form.state) errors.state = 'Please select your state.';
+  if (!form.city.trim()) errors.city = 'City is required.';
+  if (!form.zipCode.trim()) errors.zipCode = 'ZIP code is required.';
+  else if (!ZIP_REGEX.test(form.zipCode.trim())) errors.zipCode = 'Enter a valid ZIP code, e.g. 12590.';
   if (!form.callTime) errors.callTime = 'Please select a preferred call time.';
   if (helpWith.length === 0) errors.helpWith = 'Please select at least one option.';
   return errors;
@@ -86,6 +92,8 @@ export default function CallbackPage() {
     phone: '',
     email: '',
     state: '',
+    city: '',
+    zipCode: '',
     callTime: '',
     notes: '',
   });
@@ -139,6 +147,8 @@ export default function CallbackPage() {
           practice: form.practice.trim(),
           phone: form.phone.trim(),
           email: form.email.trim(),
+          city: form.city.trim(),
+          zipCode: form.zipCode.trim(),
           notes: form.notes.trim(),
           helpWith,
           marketingConsent: agreedToMarketing,
@@ -295,6 +305,40 @@ export default function CallbackPage() {
                         <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                       </div>
                       <ErrorText msg={errors.state} />
+                    </div>
+                  </div>
+
+                  {/* Row 4: City / ZIP */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[0.78rem] font-semibold text-navy-text">City <span className="text-blue-600">*</span></label>
+                      <input
+                        required
+                        type="text"
+                        autoComplete="address-level2"
+                        placeholder="City"
+                        aria-invalid={!!errors.city}
+                        className={fieldClass(!!errors.city)}
+                        value={form.city}
+                        onChange={e => set('city', e.target.value)}
+                      />
+                      <ErrorText msg={errors.city} />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-[0.78rem] font-semibold text-navy-text">ZIP Code <span className="text-blue-600">*</span></label>
+                      <input
+                        required
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="postal-code"
+                        maxLength={10}
+                        placeholder="12590"
+                        aria-invalid={!!errors.zipCode}
+                        className={fieldClass(!!errors.zipCode)}
+                        value={form.zipCode}
+                        onChange={e => set('zipCode', e.target.value)}
+                      />
+                      <ErrorText msg={errors.zipCode} />
                     </div>
                   </div>
 

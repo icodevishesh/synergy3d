@@ -22,19 +22,33 @@ export async function POST(req: NextRequest) {
       return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
     };
 
-    const required = (label: string) =>
-      z.string().trim().min(1, `${label} is required`);
+    const required = (label: string, max = 150) =>
+      z
+        .string()
+        .trim()
+        .min(1, `${label} is required`)
+        .max(max, `${label} is too long`);
 
     const callbackSchema = z.object({
       firstName: required("First name"),
       lastName: required("Last name"),
       practice: required("Practice name"),
       phone: required("Phone number").refine(isValidUSPhone, "Invalid phone number"),
-      email: z.string().trim().pipe(z.email("Invalid email address")),
+      email: z.string().trim().max(254).pipe(z.email("Invalid email address")),
       state: required("State"),
+      city: z.string().trim().max(100, "City is too long").optional().default(""),
+      zipCode: z
+        .string()
+        .trim()
+        .optional()
+        .default("")
+        .refine((v) => v === "" || /^\d{5}(-\d{4})?$/.test(v), "Invalid ZIP code"),
       callTime: required("Preferred call time"),
-      helpWith: z.array(z.string()).min(1, "Please select at least one option"),
-      notes: z.string().optional(),
+      helpWith: z
+        .array(z.string().max(150))
+        .min(1, "Please select at least one option")
+        .max(20),
+      notes: z.string().max(5000, "Notes are too long").optional(),
     })
 
     const body = await req.json();
@@ -59,6 +73,7 @@ export async function POST(req: NextRequest) {
       notes,
       helpWith,
     } = body;
+    const { city, zipCode } = result.data;
 
     await connectToDatabase();
 
@@ -74,15 +89,15 @@ export async function POST(req: NextRequest) {
     let dentalPulseStatus: number | null = null;
     try {
       const response = await axios.post(
-        "https://api.dentalpulseai.com/api/v1/public/leads/ingest/ab2bb925-d578-450b-8a0f-9c3deae6950e",
+        "https://api.dentalpulseai.com/api/v1/public/leads/ingest/ba7a1ce7-9ca0-4a60-98ed-bd72c2bb3c97",
         {
           full_name: `${firstName} ${lastName}`,
           company_name: practice,
           email,
           phone,
-          city: "",
+          city,
           state,
-          zip_code: "",
+          zip_code: zipCode,
         },
         {
           headers: {
@@ -119,6 +134,8 @@ export async function POST(req: NextRequest) {
       phone,
       email,
       state,
+      city,
+      zipCode,
       callTime,
       notes,
       helpWith,
@@ -167,8 +184,16 @@ export async function POST(req: NextRequest) {
               </td>
             </tr>
             <tr>
+              <td style="padding: 10px 0; color: #64748b; font-size: 14px; font-weight: 400;">City</td>
+              <td style="padding: 10px 0; color: #0a1045; font-size: 15px;">${city || '<span style="color: #94a3b8; italic">Not provided</span>'}</td>
+            </tr>
+            <tr>
               <td style="padding: 10px 0; color: #64748b; font-size: 14px; font-weight: 400;">State</td>
               <td style="padding: 10px 0; color: #0a1045; font-size: 15px;">${state || '<span style="color: #94a3b8; italic">Not provided</span>'}</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 0; color: #64748b; font-size: 14px; font-weight: 400;">ZIP Code</td>
+              <td style="padding: 10px 0; color: #0a1045; font-size: 15px;">${zipCode || '<span style="color: #94a3b8; italic">Not provided</span>'}</td>
             </tr>
             <tr>
               <td style="padding: 10px 0; color: #64748b; font-size: 14px; font-weight: 400;">Preferred Call Time</td>

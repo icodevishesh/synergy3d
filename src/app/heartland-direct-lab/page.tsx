@@ -234,6 +234,8 @@ export default function CallbackPage() {
           phone: phone.trim(),
           email: email.trim(),
           state,
+          city: city.trim(),
+          zipCode: zip.trim(),
           callTime: callTime || 'Anytime',
           helpWith: caseTypes.length > 0 ? caseTypes : ['General inquiry'],
           notes: extraInfo,

@@ -9,6 +9,8 @@ interface ICallback extends Document {
   phone: string;
   email: string;
   state: string;
+  city?: string;
+  zipCode?: string;
   callTime: string;
   notes: string;
   helpWith: string[];
@@ -23,6 +25,8 @@ const callbackSchema: Schema = new Schema({
   phone: { type: String, required: true },
   email: { type: String },
   state: { type: String },
+  city: { type: String },
+  zipCode: { type: String },
   callTime: { type: String },
   notes: { type: String },
   helpWith: { type: [String] },

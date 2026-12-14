@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-8 md:px-16 grid grid-cols-2 md:grid-cols-4 gap-16">
         <div className="flex flex-col">
           <Link href="/" className="logo block mb-3.5 shrink-0">
-            <Image src={logo} alt="SYNERGY 3D" width={200} height={60} />
+            <Image src={logo} alt="SYNERGY 3D" width={200} height={23} />
           </Link>
           <p className="text-[0.85rem] text-muted-dark leading-relaxed max-w-[280px] mt-0.5 mb-4">
             New York's leading digital dental laboratory. Precision restorations in five days.

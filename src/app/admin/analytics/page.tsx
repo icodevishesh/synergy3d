@@ -22,6 +22,8 @@ interface CallbackSubmission {
   phone: string;
   email?: string;
   state?: string;
+  city?: string;
+  zipCode?: string;
   callTime?: string;
   notes?: string;
   helpWith?: string[];
@@ -150,6 +152,8 @@ export default function AnalyticsPage() {
       item.practice.toLowerCase().includes(query) ||
       item.phone.toLowerCase().includes(query) ||
       (item.state && item.state.toLowerCase().includes(query)) ||
+      (item.city && item.city.toLowerCase().includes(query)) ||
+      (item.zipCode && item.zipCode.toLowerCase().includes(query)) ||
       (item.notes && item.notes.toLowerCase().includes(query)) ||
       helpOptionsText.includes(query)
     );
@@ -424,6 +428,8 @@ export default function AnalyticsPage() {
                   </th>
                   <th className="py-3 px-4">Name & Practice</th>
                   <th className="py-3 px-4">Contact Info</th>
+                  <th className="py-3 px-4">City</th>
+                  <th className="py-3 px-4">ZIP Code</th>
                   <th className="py-3 px-4">Location & Time</th>
                   <th className="py-3 px-4">Help Needed With</th>
                   <th className="py-3 px-4">Additional Notes</th>
@@ -450,11 +456,11 @@ export default function AnalyticsPage() {
                         />
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-white text-[13px]">{item.firstName} {item.lastName}</div>
-                        <div className="text-[11px] text-gray-400 mt-0.5">{item.practice}</div>
+                        <div className="font-semibold text-white text-[13px] max-w-[200px] wrap-anywhere">{item.firstName} {item.lastName}</div>
+                        <div className="text-[11px] text-gray-400 mt-0.5 max-w-[200px] wrap-anywhere">{item.practice}</div>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="flex flex-col gap-0.5 text-[11px]">
+                        <div className="flex flex-col gap-0.5 text-[11px] max-w-[220px] wrap-anywhere">
                           <a href={`tel:${item.phone}`} className="text-blue-glow hover:underline font-medium">{item.phone}</a>
                           {item.email ? (
                             <a href={`mailto:${item.email}`} className="text-gray-400 hover:text-white transition-colors">{item.email}</a>
@@ -463,10 +469,16 @@ export default function AnalyticsPage() {
                           )}
                         </div>
                       </td>
+                      <td className="py-3 px-4 text-[11px] text-gray-300"><div className="max-w-[140px] wrap-anywhere">
+                        {item.city || <span className="text-gray-600 italic">N/A</span>}</div>
+                      </td>
+                      <td className="py-3 px-4 text-[11px] text-gray-300"><div className="max-w-[100px] wrap-anywhere">
+                        {item.zipCode || <span className="text-gray-600 italic">N/A</span>}</div>
+                      </td>
                       <td className="py-3 px-4">
                         <div className="flex flex-col gap-1">
                           {item.state ? (
-                            <span className="inline-block bg-white/5 border border-white/10 rounded px-1.5 py-0.5 text-[9px] font-bold text-gray-300 w-max uppercase">
+                            <span className="inline-block bg-white/5 border border-white/10 rounded px-1.5 py-0.5 text-[9px] font-bold text-gray-300 max-w-[140px] uppercase wrap-anywhere">
                               {item.state}
                             </span>
                           ) : (
@@ -477,7 +489,7 @@ export default function AnalyticsPage() {
                       </td>
                       <td className="py-3 px-4">
                         {item.helpWith && item.helpWith.length > 0 ? (
-                          <div className="flex flex-wrap gap-1 max-w-[220px]">
+                          <div className="flex flex-wrap gap-1 max-w-[220px] wrap-anywhere">
                             {item.helpWith.map((help, idx) => (
                               <span
                                 key={idx}
@@ -492,7 +504,7 @@ export default function AnalyticsPage() {
                         )}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="max-w-[260px] max-h-[80px] overflow-y-auto pr-1 text-[11px] text-gray-300 whitespace-pre-wrap leading-relaxed">
+                        <div className="max-w-[260px] max-h-[80px] overflow-y-auto pr-1 text-[11px] text-gray-300 whitespace-pre-wrap leading-relaxed wrap-anywhere">
                           {item.notes ? item.notes : <span className="text-gray-600 italic">No notes</span>}
                         </div>
                       </td>
@@ -579,11 +591,11 @@ export default function AnalyticsPage() {
                           </span>
                         </td>
                       )}
-                      <td className="py-3 px-4 font-semibold text-white">{item.name}</td>
-                      <td className="py-3 px-4 text-gray-400">{item.email}</td>
-                      <td className="py-3 px-4 text-gray-400">{item.practice}</td>
-                      <td className="py-3 px-4 text-gray-400">{item.contact}</td>
-                      <td className="py-3 px-4 text-gray-300 font-medium">{item.source}</td>
+                      <td className="py-3 px-4 font-semibold text-white max-w-[200px] wrap-anywhere">{item.name}</td>
+                      <td className="py-3 px-4 text-gray-400 max-w-[220px] wrap-anywhere">{item.email}</td>
+                      <td className="py-3 px-4 text-gray-400 max-w-[200px] wrap-anywhere">{item.practice}</td>
+                      <td className="py-3 px-4 text-gray-400 max-w-[160px] wrap-anywhere">{item.contact}</td>
+                      <td className="py-3 px-4 text-gray-300 font-medium max-w-[220px] wrap-anywhere">{item.source}</td>
                       <td className="py-3 px-4 text-gray-500">{formatDate(item.date)}</td>
                       <td className="py-3 px-4 text-right">
                         <button
