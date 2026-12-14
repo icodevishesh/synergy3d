@@ -92,7 +92,9 @@ export async function POST(req: NextRequest) {
         "https://api.dentalpulseai.com/api/v1/public/leads/ingest/ba7a1ce7-9ca0-4a60-98ed-bd72c2bb3c97",
         {
           full_name: `${firstName} ${lastName}`,
-          company_name: practice,
+          first_name: firstName,
+          last_name: lastName,
+          practice: practice,
           email,
           phone,
           city,
