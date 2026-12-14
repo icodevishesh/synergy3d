@@ -26,8 +26,60 @@ const HELP_OPTIONS = [
   'Other',
 ];
 
+type FormFields = {
+  firstName: string;
+  lastName: string;
+  practice: string;
+  phone: string;
+  email: string;
+  state: string;
+  callTime: string;
+  notes: string;
+};
+
+type FieldErrors = Partial<Record<keyof FormFields | 'helpWith', string>>;
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_CHARS_REGEX = /^[\d\s()+.-]+$/;
+
+// Accepts US numbers: 10 digits, or 11 digits starting with country code 1.
+// Area code and exchange code cannot start with 0 or 1.
+function isValidPhone(value: string) {
+  if (!PHONE_CHARS_REGEX.test(value)) return false;
+  let digits = value.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
+  if (digits.length !== 10) return false;
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+}
+
+function validate(form: FormFields, helpWith: string[]): FieldErrors {
+  const errors: FieldErrors = {};
+  if (!form.firstName.trim()) errors.firstName = 'First name is required.';
+  if (!form.lastName.trim()) errors.lastName = 'Last name is required.';
+  if (!form.practice.trim()) errors.practice = 'Practice name is required.';
+
+  if (!form.phone.trim()) errors.phone = 'Phone number is required.';
+  else if (!isValidPhone(form.phone.trim())) errors.phone = 'Enter a valid US phone number, e.g. (555) 123-4567.';
+
+  if (!form.email.trim()) errors.email = 'Email address is required.';
+  else if (!EMAIL_REGEX.test(form.email.trim())) errors.email = 'Enter a valid email address.';
+
+  if (!form.state) errors.state = 'Please select your state.';
+  if (!form.callTime) errors.callTime = 'Please select a preferred call time.';
+  if (helpWith.length === 0) errors.helpWith = 'Please select at least one option.';
+  return errors;
+}
+
+const fieldClass = (hasError: boolean) =>
+  `bg-gray-50 border rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none transition-colors w-full text-navy-text placeholder-gray-400 ${
+    hasError ? 'border-red-400 focus:border-red-500' : 'border-border-light focus:border-blue-default'
+  }`;
+
+const ErrorText = ({ msg }: { msg?: string }) =>
+  msg ? <span className="text-[0.75rem] text-red-500">{msg}</span> : null;
+
 export default function CallbackPage() {
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormFields>({
     firstName: '',
     lastName: '',
     practice: '',
@@ -41,16 +93,36 @@ export default function CallbackPage() {
   const [agreedToMarketing, setAgreedToMarketing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
 
-  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+  const clearError = (k: keyof FieldErrors) =>
+    setErrors(prev => {
+      if (!prev[k]) return prev;
+      const next = { ...prev };
+      delete next[k];
+      return next;
+    });
 
-  const toggleHelp = (opt: string) =>
+  const set = (k: keyof FormFields, v: string) => {
+    setForm(f => ({ ...f, [k]: v }));
+    clearError(k);
+  };
+
+  const toggleHelp = (opt: string) => {
     setHelpWith(prev =>
       prev.includes(opt) ? prev.filter(o => o !== opt) : [...prev, opt]
     );
+    clearError('helpWith');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validate(form, helpWith);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) {
+      toast.error('Please fix the highlighted fields.');
+      return;
+    }
     if (!agreedToMarketing) {
       toast.error('Please agree to receive marketing communications before submitting.');
       return;
@@ -62,6 +134,12 @@ export default function CallbackPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          firstName: form.firstName.trim(),
+          lastName: form.lastName.trim(),
+          practice: form.practice.trim(),
+          phone: form.phone.trim(),
+          email: form.email.trim(),
+          notes: form.notes.trim(),
           helpWith,
           marketingConsent: agreedToMarketing,
         }),
@@ -69,7 +147,9 @@ export default function CallbackPage() {
 
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.error || 'Failed to submit request');
+        throw new Error(
+          typeof data.error === 'string' ? data.error : 'Failed to submit request'
+        );
       }
 
       setSubmitted(true);
@@ -120,7 +200,7 @@ export default function CallbackPage() {
               </p>
 
               {!submitted ? (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
 
                   {/* Row 1: First / Last */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -130,10 +210,12 @@ export default function CallbackPage() {
                         required
                         type="text"
                         placeholder="Dr. First"
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text placeholder-gray-400"
+                        aria-invalid={!!errors.firstName}
+                        className={fieldClass(!!errors.firstName)}
                         value={form.firstName}
                         onChange={e => set('firstName', e.target.value)}
                       />
+                      <ErrorText msg={errors.firstName} />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[0.78rem] font-semibold text-navy-text">Last Name <span className="text-blue-600">*</span></label>
@@ -141,10 +223,12 @@ export default function CallbackPage() {
                         required
                         type="text"
                         placeholder="Last Name"
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text placeholder-gray-400"
+                        aria-invalid={!!errors.lastName}
+                        className={fieldClass(!!errors.lastName)}
                         value={form.lastName}
                         onChange={e => set('lastName', e.target.value)}
                       />
+                      <ErrorText msg={errors.lastName} />
                     </div>
                   </div>
 
@@ -156,41 +240,52 @@ export default function CallbackPage() {
                         required
                         type="text"
                         placeholder="Your Practice Name"
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text placeholder-gray-400"
+                        aria-invalid={!!errors.practice}
+                        className={fieldClass(!!errors.practice)}
                         value={form.practice}
                         onChange={e => set('practice', e.target.value)}
                       />
+                      <ErrorText msg={errors.practice} />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[0.78rem] font-semibold text-navy-text">Phone Number <span className="text-blue-600">*</span></label>
                       <input
                         required
                         type="tel"
+                        inputMode="tel"
+                        maxLength={20}
                         placeholder="+1 (555) 000-0000"
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text placeholder-gray-400"
+                        aria-invalid={!!errors.phone}
+                        className={fieldClass(!!errors.phone)}
                         value={form.phone}
                         onChange={e => set('phone', e.target.value)}
                       />
+                      <ErrorText msg={errors.phone} />
                     </div>
                   </div>
 
                   {/* Row 3: Email / State */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.78rem] font-semibold text-navy-text">Email Address</label>
+                      <label className="text-[0.78rem] font-semibold text-navy-text">Email Address <span className="text-blue-600">*</span></label>
                       <input
+                        required
                         type="email"
                         placeholder="you@practice.com"
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text placeholder-gray-400"
+                        aria-invalid={!!errors.email}
+                        className={fieldClass(!!errors.email)}
                         value={form.email}
                         onChange={e => set('email', e.target.value)}
                       />
+                      <ErrorText msg={errors.email} />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[0.78rem] font-semibold text-navy-text">State</label>
+                      <label className="text-[0.78rem] font-semibold text-navy-text">State <span className="text-blue-600">*</span></label>
                       <div className="relative">
                         <select
-                          className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text appearance-none cursor-pointer"
+                          required
+                          aria-invalid={!!errors.state}
+                          className={`${fieldClass(!!errors.state)} appearance-none cursor-pointer`}
                           value={form.state}
                           onChange={e => set('state', e.target.value)}
                         >
@@ -199,15 +294,18 @@ export default function CallbackPage() {
                         </select>
                         <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                       </div>
+                      <ErrorText msg={errors.state} />
                     </div>
                   </div>
 
                   {/* Preferred call time */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[0.78rem] font-semibold text-navy-text">What&apos;s your preferred call time?</label>
+                    <label className="text-[0.78rem] font-semibold text-navy-text">What&apos;s your preferred call time? <span className="text-blue-600">*</span></label>
                     <div className="relative">
                       <select
-                        className="bg-gray-50 border border-border-light rounded-lg px-3.5 py-2.5 text-[0.88rem] outline-none focus:border-blue-default transition-colors w-full text-navy-text appearance-none cursor-pointer"
+                        required
+                        aria-invalid={!!errors.callTime}
+                        className={`${fieldClass(!!errors.callTime)} appearance-none cursor-pointer`}
                         value={form.callTime}
                         onChange={e => set('callTime', e.target.value)}
                       >
@@ -220,11 +318,12 @@ export default function CallbackPage() {
                       </select>
                       <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                     </div>
+                    <ErrorText msg={errors.callTime} />
                   </div>
 
                   {/* Checkboxes */}
                   <div className="flex flex-col gap-2">
-                    <label className="text-[0.78rem] font-semibold text-navy-text">What can we help you with?</label>
+                    <label className="text-[0.78rem] font-semibold text-navy-text">What can we help you with? <span className="text-blue-600">*</span></label>
                     {HELP_OPTIONS.map(opt => (
                       <label key={opt} className="flex items-center gap-2.5 cursor-pointer group">
                         <div
@@ -244,6 +343,7 @@ export default function CallbackPage() {
                         <span className="text-[0.85rem] text-gray-700 select-none" onClick={() => toggleHelp(opt)}>{opt}</span>
                       </label>
                     ))}
+                    <ErrorText msg={errors.helpWith} />
                   </div>
 
                   {/* Notes */}

@@ -15,19 +15,34 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function POST(req: NextRequest) {
   try {
 
+    const isValidUSPhone = (value: string) => {
+      if (!/^[\d\s()+.-]+$/.test(value)) return false;
+      let digits = value.replace(/\D/g, "");
+      if (digits.length === 11 && digits.startsWith("1")) digits = digits.slice(1);
+      return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+    };
+
+    const required = (label: string) =>
+      z.string().trim().min(1, `${label} is required`);
+
     const callbackSchema = z.object({
-      firstName: z.string(),
-      lastName: z.string(),
-      practice: z.string(),
-      phone: z.string(),
-      email: z.string().optional().or(z.literal("")),
+      firstName: required("First name"),
+      lastName: required("Last name"),
+      practice: required("Practice name"),
+      phone: required("Phone number").refine(isValidUSPhone, "Invalid phone number"),
+      email: z.string().trim().pipe(z.email("Invalid email address")),
+      state: required("State"),
+      callTime: required("Preferred call time"),
+      helpWith: z.array(z.string()).min(1, "Please select at least one option"),
+      notes: z.string().optional(),
     })
 
     const body = await req.json();
     const result = callbackSchema.safeParse(body)
     if(!result.success){
       return NextResponse.json({
-        error: result.error.issues
+        error: result.error.issues[0]?.message || "Invalid form data",
+        issues: result.error.issues,
       },{
         status:400
       })
