@@ -98,6 +98,9 @@ export async function POST(req: NextRequest) {
           city,
           state,
           zip_code: zipCode,
+          preferred_call_time: callTime,
+          needs: helpWith,
+          additional_notes: notes || "",
         },
         {
           headers: {
