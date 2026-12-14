@@ -16,6 +16,37 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Hidden products (temporary, so they can be restored later)
+      {
+        source: '/lab-services/products/printed-models-dies',
+        destination: '/lab-services',
+        permanent: false,
+      },
+      {
+        source: '/lab-services/products/full-contour-zirconia',
+        destination: '/lab-services',
+        permanent: false,
+      },
+      {
+        source: '/lab-services/products/process-implant-acrylic-denture',
+        destination: '/lab-services',
+        permanent: false,
+      },
+      {
+        source: '/lab-services/products/millable-flexible-partials',
+        destination: '/lab-services',
+        permanent: false,
+      },
+      {
+        source: '/lab-services/products/screw-retained-zirconia-bridge',
+        destination: '/lab-services',
+        permanent: false,
+      },
+      {
+        source: '/lab-services/products/temporaries',
+        destination: '/lab-services',
+        permanent: false,
+      },
       {
         source: '/lab-services/products',
         destination: '/lab-services',
