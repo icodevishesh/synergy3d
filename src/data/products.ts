@@ -62,7 +62,6 @@ export const PRODUCTS: Record<string, Product> = {
     features: [
       'Screw-retained hybrid design for retrievability',
       'Digital bite verification protocol included',
-      'Titanium bar milled for maximum strength',
       'Zirconia or PMMA tooth portion options',
       'Pink porcelain gingival simulation',
       'Multi-unit abutment compatible'
