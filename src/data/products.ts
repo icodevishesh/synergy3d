@@ -138,29 +138,30 @@ export const PRODUCTS: Record<string, Product> = {
     related: ['zirconia-crowns', 'printed-models-dies', 'surgical-guides'],
     svgId: 'svg-n'
   },
-  'printed-models-dies': {
-    id: 'printed-models-dies',
-    cat: 'Models & Dies',
-    name: 'Printed Models & Dies',
-    tagline: 'High-accuracy models. <em>Digital precision.</em>',
-    lead: 'Our 3D-printed study models and working dies are produced on professional-grade dental printers using biocompatible, high-accuracy resins — accurate to within 50µm. Ideal for planning, patient communication, and full-arch restoration fabrication.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Accuracy', value: '± 50µm' },
-      { label: 'Material', value: 'Dental-Grade Resin' },
-      { label: 'Format', value: 'STL / OBJ accepted' }
-    ],
-    features: [
-      'Study models, working dies, and diagnostic wax-ups',
-      'Gingival mask models for restorative cases',
-      'Full-arch and quadrant options',
-      'Biocompatible, ADA-compliant resins',
-      'Articulated model sets available',
-      'Can be paired with clear aligner or surgical guide orders'
-    ],
-    related: ['surgical-guides', 'all-on-x-hybrids', 'night-guards'],
-    svgId: 'svg-m'
-  },
+  // Hidden from the site; uncomment to restore.
+  // 'printed-models-dies': {
+  //   id: 'printed-models-dies',
+  //   cat: 'Models & Dies',
+  //   name: 'Printed Models & Dies',
+  //   tagline: 'High-accuracy models. <em>Digital precision.</em>',
+  //   lead: 'Our 3D-printed study models and working dies are produced on professional-grade dental printers using biocompatible, high-accuracy resins — accurate to within 50µm. Ideal for planning, patient communication, and full-arch restoration fabrication.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Accuracy', value: '± 50µm' },
+  //     { label: 'Material', value: 'Dental-Grade Resin' },
+  //     { label: 'Format', value: 'STL / OBJ accepted' }
+  //   ],
+  //   features: [
+  //     'Study models, working dies, and diagnostic wax-ups',
+  //     'Gingival mask models for restorative cases',
+  //     'Full-arch and quadrant options',
+  //     'Biocompatible, ADA-compliant resins',
+  //     'Articulated model sets available',
+  //     'Can be paired with clear aligner or surgical guide orders'
+  //   ],
+  //   related: ['surgical-guides', 'all-on-x-hybrids', 'night-guards'],
+  //   svgId: 'svg-m'
+  // },
   'zirconia-hybrid-custom-abutment': {
     id: 'zirconia-hybrid-custom-abutment',
     cat: 'Implant Solutions',
@@ -217,25 +218,26 @@ export const PRODUCTS: Record<string, Product> = {
     related: ['zirconia-hybrid-custom-abutment', 'screwmentable-crown-abutment-with-screw-channel-crown', 'all-on-x-hybrids'],
     svgId: 'svg-a'
   },
-  'full-contour-zirconia': {
-    id: 'full-contour-zirconia',
-    cat: 'Ceramics',
-    name: 'Full Contour Zirconia',
-    tagline: 'Highest strength ceramic, <em>ideal for bruxers.</em>',
-    lead: 'Full Contour Zirconia offers the highest strength of any ceramic restoration. It is an aesthetic solution for bruxer’s and grinders, as it is still gentle enough to protect Bruxers’ opposing enamel.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Material', value: 'Monolithic Zirconia' },
-      { label: 'Strength', value: '1200 MPa' }
-    ],
-    features: [
-      'Extreme fracture resistance',
-      'Gentle on opposing natural enamel',
-      'Ideal for heavy occlusion and grinders'
-    ],
-    related: ['zirconia-crowns', 'porcelain-fused-to-zirconia', 'e-max-restorations'],
-    svgId: 'svg-z'
-  },
+  // Hidden from the site; uncomment to restore.
+  // 'full-contour-zirconia': {
+  //   id: 'full-contour-zirconia',
+  //   cat: 'Ceramics',
+  //   name: 'Full Contour Zirconia',
+  //   tagline: 'Highest strength ceramic, <em>ideal for bruxers.</em>',
+  //   lead: 'Full Contour Zirconia offers the highest strength of any ceramic restoration. It is an aesthetic solution for bruxer’s and grinders, as it is still gentle enough to protect Bruxers’ opposing enamel.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Material', value: 'Monolithic Zirconia' },
+  //     { label: 'Strength', value: '1200 MPa' }
+  //   ],
+  //   features: [
+  //     'Extreme fracture resistance',
+  //     'Gentle on opposing natural enamel',
+  //     'Ideal for heavy occlusion and grinders'
+  //   ],
+  //   related: ['zirconia-crowns', 'porcelain-fused-to-zirconia', 'e-max-restorations'],
+  //   svgId: 'svg-z'
+  // },
   'acrylic-denture': {
     id: 'acrylic-denture',
     cat: 'Appliances',
@@ -291,43 +293,45 @@ export const PRODUCTS: Record<string, Product> = {
     related: ['acrylic-partial', 'acrylic-denture', 'millable-flexible-partials'],
     svgId: 'svg-n'
   },
-  'temporaries': {
-    id: 'temporaries',
-    cat: 'Crown & Bridge',
-    name: 'Temporaries',
-    tagline: 'Immediate functional <em>acrylic restorations.</em>',
-    lead: 'Temporary restorations are an important element of the dental treatment process, providing patients with a functional and aesthetically acceptable alternative while they wait for their final restoration. Temporary crowns, bridges, and dentures are made of acrylic or resin and are intended to look and function similarly to natural teeth. These restorations are quick to make and give patients comfort and confidence during the interim time.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Material', value: 'Premium Acrylic / PMMA' }
-    ],
-    features: [
-      'Functional and aesthetic interim solution',
-      'Quick to fabricate and customize',
-      'Protects prepped teeth and maintains space'
-    ],
-    related: ['temporary-bridge', 'wax-up', 'zirconia-crowns'],
-    svgId: 'svg-p'
-  },
-  'screw-retained-zirconia-bridge': {
-    id: 'screw-retained-zirconia-bridge',
-    cat: 'Implant Solutions',
-    name: 'Screw Retained Zirconia Bridge',
-    tagline: 'Cosmetic appeal, <em>durable full-arch restoration.</em>',
-    lead: 'A screw-retained zirconia bridge combines strength and cosmetic appeal, making it an excellent alternative for full arch implant restorations. Zirconia’s exceptional durability and natural appearance ensure that the restoration looks and functions like real teeth. The screw-retained construction enables for simple modifications and retrieval, which is advantageous for both patients and dental professionals. This restoration is appropriate for patients seeking a permanent, long-lasting solution with a natural appearance.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Material', value: 'Full Zirconia + Titanium Base' },
-      { label: 'Arch', value: 'Full Arch' }
-    ],
-    features: [
-      'Exceptional durability and lifelike aesthetics',
-      'Screw-retained construction for retrievability',
-      'Milled using precise CAD/CAM workflow'
-    ],
-    related: ['screw-retained-pmma-bridge', 'zirconia-hybrid', 'all-on-x-hybrids'],
-    svgId: 'svg-a'
-  },
+  // Hidden from the site; uncomment to restore.
+  // 'temporaries': {
+  //   id: 'temporaries',
+  //   cat: 'Crown & Bridge',
+  //   name: 'Temporaries',
+  //   tagline: 'Immediate functional <em>acrylic restorations.</em>',
+  //   lead: 'Temporary restorations are an important element of the dental treatment process, providing patients with a functional and aesthetically acceptable alternative while they wait for their final restoration. Temporary crowns, bridges, and dentures are made of acrylic or resin and are intended to look and function similarly to natural teeth. These restorations are quick to make and give patients comfort and confidence during the interim time.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Material', value: 'Premium Acrylic / PMMA' }
+  //   ],
+  //   features: [
+  //     'Functional and aesthetic interim solution',
+  //     'Quick to fabricate and customize',
+  //     'Protects prepped teeth and maintains space'
+  //   ],
+  //   related: ['temporary-bridge', 'wax-up', 'zirconia-crowns'],
+  //   svgId: 'svg-p'
+  // },
+  // Hidden from the site; uncomment to restore.
+  // 'screw-retained-zirconia-bridge': {
+  //   id: 'screw-retained-zirconia-bridge',
+  //   cat: 'Implant Solutions',
+  //   name: 'Screw Retained Zirconia Bridge',
+  //   tagline: 'Cosmetic appeal, <em>durable full-arch restoration.</em>',
+  //   lead: 'A screw-retained zirconia bridge combines strength and cosmetic appeal, making it an excellent alternative for full arch implant restorations. Zirconia’s exceptional durability and natural appearance ensure that the restoration looks and functions like real teeth. The screw-retained construction enables for simple modifications and retrieval, which is advantageous for both patients and dental professionals. This restoration is appropriate for patients seeking a permanent, long-lasting solution with a natural appearance.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Material', value: 'Full Zirconia + Titanium Base' },
+  //     { label: 'Arch', value: 'Full Arch' }
+  //   ],
+  //   features: [
+  //     'Exceptional durability and lifelike aesthetics',
+  //     'Screw-retained construction for retrievability',
+  //     'Milled using precise CAD/CAM workflow'
+  //   ],
+  //   related: ['screw-retained-pmma-bridge', 'zirconia-hybrid', 'all-on-x-hybrids'],
+  //   svgId: 'svg-a'
+  // },
   'screw-retained-pmma-bridge': {
     id: 'screw-retained-pmma-bridge',
     cat: 'Implant Solutions',
@@ -346,24 +350,25 @@ export const PRODUCTS: Record<string, Product> = {
     related: ['screw-retained-zirconia-bridge', 'zirconia-hybrid', 'all-on-x-hybrids'],
     svgId: 'svg-a'
   },
-  'process-implant-acrylic-denture': {
-    id: 'process-implant-acrylic-denture',
-    cat: 'Implant Solutions',
-    name: 'Process Implant Acrylic Denture',
-    tagline: 'Stable and comfortable, <em>implant-supported.</em>',
-    lead: 'Acrylic dentures made for implant restorations provide a long-lasting, cost-effective solution for individuals who require new teeth. These dentures are made of high-quality acrylic material, enabling a custom fit for each patient. The Process Implant Acrylic Denture is ideal for persons who have implant-supported restorations because it provides a stable and pleasant option that can be easily adjusted and improved over time. The acrylic material is both lightweight and aesthetically pleasant, making it a convenient and appealing solution for patients.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Material', value: 'Premium Acrylic + Implant Attachments' }
-    ],
-    features: [
-      'Stable and comfortable implant support',
-      'Easily adjusted and improved over time',
-      'Lightweight and highly aesthetic'
-    ],
-    related: ['acrylic-denture', 'screw-retained-bridge', 'all-on-x-hybrids'],
-    svgId: 'svg-a'
-  },
+  // Hidden from the site; uncomment to restore.
+  // 'process-implant-acrylic-denture': {
+  //   id: 'process-implant-acrylic-denture',
+  //   cat: 'Implant Solutions',
+  //   name: 'Process Implant Acrylic Denture',
+  //   tagline: 'Stable and comfortable, <em>implant-supported.</em>',
+  //   lead: 'Acrylic dentures made for implant restorations provide a long-lasting, cost-effective solution for individuals who require new teeth. These dentures are made of high-quality acrylic material, enabling a custom fit for each patient. The Process Implant Acrylic Denture is ideal for persons who have implant-supported restorations because it provides a stable and pleasant option that can be easily adjusted and improved over time. The acrylic material is both lightweight and aesthetically pleasant, making it a convenient and appealing solution for patients.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Material', value: 'Premium Acrylic + Implant Attachments' }
+  //   ],
+  //   features: [
+  //     'Stable and comfortable implant support',
+  //     'Easily adjusted and improved over time',
+  //     'Lightweight and highly aesthetic'
+  //   ],
+  //   related: ['acrylic-denture', 'screw-retained-bridge', 'all-on-x-hybrids'],
+  //   svgId: 'svg-a'
+  // },
   'porcelain-fused-to-zirconia': {
     id: 'porcelain-fused-to-zirconia',
     cat: 'Ceramics',
@@ -382,24 +387,25 @@ export const PRODUCTS: Record<string, Product> = {
     related: ['full-contour-zirconia', 'zirconia-crowns', 'e-max-restorations'],
     svgId: 'svg-e'
   },
-  'millable-flexible-partials': {
-    id: 'millable-flexible-partials',
-    cat: 'Appliances',
-    name: 'Millable Flexible Partials',
-    tagline: 'Novel dental solution, <em>lightweight flexibility.</em>',
-    lead: 'Millable flexible partials are a novel dental solution that combines the advantages of flexibility and durability. These partial dentures are made from a highly flexible material that provides both comfort and a natural fit. Due to the lightweight nature of the flexible material, these partials are an excellent choice for individuals who desire a partial denture that blends in. The material is also highly fracture resistant, ensuring long-term durability, and the flexible design provides a more comfortable and less obtrusive fit.',
-    specs: [
-      { label: 'Turnaround', value: 'Call for Turnaround Time' },
-      { label: 'Material', value: 'High-Grade Flexible Thermoplastic' }
-    ],
-    features: [
-      'Combines flexibility and durability',
-      'Highly fracture resistant',
-      'Comfortable and less obtrusive fit'
-    ],
-    related: ['flexible-partials', 'acrylic-partial', 'partial-metal-framework'],
-    svgId: 'svg-n'
-  },
+  // Hidden from the site; uncomment to restore.
+  // 'millable-flexible-partials': {
+  //   id: 'millable-flexible-partials',
+  //   cat: 'Appliances',
+  //   name: 'Millable Flexible Partials',
+  //   tagline: 'Novel dental solution, <em>lightweight flexibility.</em>',
+  //   lead: 'Millable flexible partials are a novel dental solution that combines the advantages of flexibility and durability. These partial dentures are made from a highly flexible material that provides both comfort and a natural fit. Due to the lightweight nature of the flexible material, these partials are an excellent choice for individuals who desire a partial denture that blends in. The material is also highly fracture resistant, ensuring long-term durability, and the flexible design provides a more comfortable and less obtrusive fit.',
+  //   specs: [
+  //     { label: 'Turnaround', value: 'Call for Turnaround Time' },
+  //     { label: 'Material', value: 'High-Grade Flexible Thermoplastic' }
+  //   ],
+  //   features: [
+  //     'Combines flexibility and durability',
+  //     'Highly fracture resistant',
+  //     'Comfortable and less obtrusive fit'
+  //   ],
+  //   related: ['flexible-partials', 'acrylic-partial', 'partial-metal-framework'],
+  //   svgId: 'svg-n'
+  // },
   'screwmentable-crown-abutment-with-screw-channel-crown': {
     id: 'screwmentable-crown-abutment-with-screw-channel-crown',
     cat: 'Implant Solutions',

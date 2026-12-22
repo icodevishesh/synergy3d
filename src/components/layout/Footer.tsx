@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto px-8 md:px-16 grid grid-cols-2 md:grid-cols-4 gap-16">
         <div className="flex flex-col">
           <Link href="/" className="logo block mb-3.5 shrink-0">
-            <Image src={logo} alt="SYNERGY 3D" width={200} height={60} />
+            <Image src={logo} alt="SYNERGY 3D" width={200} height={23} />
           </Link>
           <p className="text-[0.85rem] text-muted-dark leading-relaxed max-w-[280px] mt-0.5 mb-4">
             New York's leading digital dental laboratory. Precision restorations in five days.
@@ -58,7 +58,7 @@ export const Footer: React.FC = () => {
             <li><Link href="/lab-services/products/e-max-restorations" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">e.max Restorations</Link></li>
             <li><Link href="/lab-services/products/surgical-guides" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Surgical Guides</Link></li>
             <li><Link href="/lab-services/products/night-guards" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Night Guards</Link></li>
-            <li><Link href="/lab-services/products/printed-models-dies" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Printed Models & Dies</Link></li>
+            {/* <li><Link href="/lab-services/products/printed-models-dies" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Printed Models & Dies</Link></li> */}
             <li><Link href="/lab-services" className="text-muted-dark hover:text-white text-[0.85rem] transition-colors cursor-pointer">Explore All Products</Link></li>
           </ul>
         </div>

@@ -8,41 +8,55 @@ import { authOptions } from "../auth/[...nextauth]/route";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Server-side validation mirrors the survey form's required fields, so
+// requests that bypass the form (bots, probes) can't store empty records.
+const text = (max = 200) => z.string().trim().max(max);
+const optionalText = (max = 200) => text(max).optional().default("");
+const required = (label: string, max = 200) =>
+  text(max).min(1, `${label} is required`);
+
 // Accepts either an array of strings or a single string for multi-selects.
 const stringOrArray = z
-  .union([z.string(), z.array(z.string())])
+  .union([text(), z.array(text()).max(30)])
   .optional()
   .transform((v) =>
-    v === undefined ? [] : Array.isArray(v) ? v : v ? [v] : []
+    v === undefined ? [] : Array.isArray(v) ? v.filter(Boolean) : v ? [v] : []
   );
+const requiredList = (label: string) =>
+  stringOrArray.refine((v) => v.length > 0, `${label} is required`);
 
 const surveySchema = z.object({
-  cities: stringOrArray,
-  travel: z.string().optional().default(""),
-  days: stringOrArray,
-  times: stringOrArray,
-  length: z.string().optional().default(""),
-  formats: stringOrArray,
+  cities: requiredList("Preferred cities"),
+  travel: required("Willing to travel"),
+  days: requiredList("Preferred days"),
+  times: requiredList("Preferred times"),
+  length: required("Event length"),
+  formats: requiredList("Formats"),
   topics: stringOrArray,
-  idea: z.string().optional().default(""),
-  ceImportance: z.string().optional().default(""),
-  firstName: z.string().optional().default(""),
-  lastName: z.string().optional().default(""),
-  email: z.string().optional().default(""),
-  phone: z.string().optional().default(""),
-  zip: z.string().optional().default(""),
-  practice: z.string().optional().default(""),
-  role: z.string().optional().default(""),
-  consent: z.string().optional().default(""),
-  utmSource: z.string().optional().default(""),
-  utmMedium: z.string().optional().default(""),
-  utmCampaign: z.string().optional().default(""),
-  utmContent: z.string().optional().default(""),
-  utmTerm: z.string().optional().default(""),
-  fbclid: z.string().optional().default(""),
-  page: z.string().optional().default(""),
+  idea: optionalText(2000),
+  ceImportance: optionalText(),
+  firstName: required("First name", 100),
+  lastName: required("Last name", 100),
+  email: text(254).pipe(z.email("Invalid email address")),
+  phone: optionalText(30),
+  zip: required("Zip", 10),
+  practice: optionalText(),
+  role: required("Role", 100),
+  consent: z.literal("yes", { message: "Consent is required" }),
+  utmSource: optionalText(),
+  utmMedium: optionalText(),
+  utmCampaign: optionalText(),
+  utmContent: optionalText(),
+  utmTerm: optionalText(),
+  fbclid: optionalText(500),
+  page: optionalText(500),
   submittedAt: z.string().optional(),
 });
+
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)
+  );
 
 function row(label: string, value: string) {
   return `
@@ -71,9 +85,11 @@ export async function POST(req: NextRequest) {
 
     await connectToDatabase();
 
+    const clientDate = d.submittedAt ? new Date(d.submittedAt) : null;
     const survey = await Survey.create({
       ...d,
-      submittedAt: d.submittedAt ? new Date(d.submittedAt) : new Date(),
+      submittedAt:
+        clientDate && !isNaN(clientDate.getTime()) ? clientDate : new Date(),
     });
 
     // Notify the team — same recipient as the Contact page callback form.
@@ -81,6 +97,25 @@ export async function POST(req: NextRequest) {
     const sender = process.env.EMAIL_FROM || "noreply@synergy3d.net";
     const fullName =
       [d.firstName, d.lastName].filter(Boolean).join(" ").trim() || "A dentist";
+
+    // HTML-escaped copies of user input for the email body.
+    const e = {
+      fullName: escapeHtml(fullName),
+      practice: escapeHtml(d.practice),
+      role: escapeHtml(d.role),
+      phone: escapeHtml(d.phone),
+      email: escapeHtml(d.email),
+      zip: escapeHtml(d.zip),
+      cities: escapeHtml(d.cities.join(", ")),
+      travel: escapeHtml(d.travel),
+      days: escapeHtml(d.days.join(", ")),
+      times: escapeHtml(d.times.join(", ")),
+      length: escapeHtml(d.length),
+      formats: escapeHtml(d.formats.join(", ")),
+      topics: escapeHtml(d.topics.join(", ")),
+      ceImportance: escapeHtml(d.ceImportance),
+      idea: escapeHtml(d.idea),
+    };
 
     const html = `
       <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
@@ -92,35 +127,33 @@ export async function POST(req: NextRequest) {
         <div style="padding: 30px 24px; background-color: #ffffff;">
           <h2 style="color: #0a1045; margin-top: 0; font-size: 18px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">Contact Information</h2>
           <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            ${row("Name", fullName)}
-            ${row("Practice", d.practice)}
-            ${row("Role", d.role)}
+            ${row("Name", e.fullName)}
+            ${row("Practice", e.practice)}
+            ${row("Role", e.role)}
             ${row(
               "Phone",
-              d.phone
-                ? `<a href="tel:${d.phone}" style="color: #1344c4; text-decoration: none;">${d.phone}</a>`
+              e.phone
+                ? `<a href="tel:${e.phone}" style="color: #1344c4; text-decoration: none;">${e.phone}</a>`
                 : ""
             )}
             ${row(
               "Email",
-              d.email
-                ? `<a href="mailto:${d.email}" style="color: #1344c4; text-decoration: none;">${d.email}</a>`
-                : ""
+              `<a href="mailto:${e.email}" style="color: #1344c4; text-decoration: none;">${e.email}</a>`
             )}
-            ${row("Zip", d.zip)}
+            ${row("Zip", e.zip)}
           </table>
 
           <h2 style="color: #0a1045; margin-top: 24px; font-size: 18px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">Event Preferences</h2>
           <table style="width: 100%; border-collapse: collapse;">
-            ${row("Preferred cities", d.cities.join(", "))}
-            ${row("Willing to travel", d.travel)}
-            ${row("Preferred days", d.days.join(", "))}
-            ${row("Preferred times", d.times.join(", "))}
-            ${row("Event length", d.length)}
-            ${row("Formats", d.formats.join(", "))}
-            ${row("Topics", d.topics.join(", "))}
-            ${row("Importance of CE credits", d.ceImportance)}
-            ${row("Their idea / notes", d.idea)}
+            ${row("Preferred cities", e.cities)}
+            ${row("Willing to travel", e.travel)}
+            ${row("Preferred days", e.days)}
+            ${row("Preferred times", e.times)}
+            ${row("Event length", e.length)}
+            ${row("Formats", e.formats)}
+            ${row("Topics", e.topics)}
+            ${row("Importance of CE credits", e.ceImportance)}
+            ${row("Their idea / notes", e.idea)}
           </table>
         </div>
 

@@ -5,18 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Clock, Target, RefreshCw, Users, Activity, ShieldCheck, Play, ArrowRight, MapPin, Star, ArrowDown, User, Home as HomeIcon, Building2, Globe } from 'lucide-react';
 import whySynergyImg from '@/app/assets/image.png';
-import imgZirconia from '@/app/assets/products/zirconia-crown.png';
-import imgAllOnX from '@/app/assets/products/all-on-x-hybrid.png';
-import imgEmax from '@/app/assets/products/emax-restoration.png';
-import imgNightGuard from '@/app/assets/products/night-gaurds.png';
-import imgSurgicalGuide from '@/app/assets/products/surgical-guides.png';
-import imgModels from '@/app/assets/products/printed-models.png';
 import scanner from '@/app/assets/icons/scanner.png';
 import design from '@/app/assets/icons/design.png';
 import box from '@/app/assets/icons/box.png';
 
 import JsonLd from "@/components/JsonLd";
 import { homeSchema } from "@/lib/schema/home";
+import { PRODUCTS } from '@/data/products';
+import { PRODUCT_CARDS } from '@/data/productCards';
 
 const renderIcon = (type: string, className = "w-5 h-5") => {
   switch (type) {
@@ -37,68 +33,31 @@ const renderIcon = (type: string, className = "w-5 h-5") => {
   }
 };
 
-const allProducts = [
-  {
-    id: 'zirconia-crowns',
-    name: 'Zirconia Crowns',
-    cat: 'Crown & Bridge',
-    label: 'ZIRCONIA',
-    desc: 'High-strength, natural-looking zirconia crowns. Sub-30µm precision guaranteed on every single case.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/zirconia-crowns',
-    img: imgZirconia,
-  },
-  {
-    id: 'all-on-x-hybrids',
-    name: 'All-on-X Hybrids',
-    cat: 'Implant Solutions',
-    label: 'ALL-ON-X',
-    desc: 'Full-arch implant restorations — All-on-4, All-on-6, and custom hybrid frameworks milled in-house.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/all-on-x-hybrids',
-    img: imgAllOnX,
-  },
-  {
-    id: 'e-max-restorations',
-    name: 'e.max & PFM',
-    cat: 'Ceramics',
-    label: 'E.MAX CERAMIC',
-    desc: 'Lithium disilicate and porcelain-fused-to-metal for unmatched aesthetics in every case.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/e-max-restorations',
-    img: imgEmax,
-  },
-  {
-    id: 'night-guards',
-    name: 'Splints & Guards',
-    cat: 'Appliances',
-    label: 'NIGHT GUARD',
-    desc: 'Custom-milled night guards and splints for bruxism and TMJ protection.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/night-guards',
-    img: imgNightGuard,
-  },
-  {
-    id: 'surgical-guides',
-    name: 'Surgical Guides',
-    cat: 'Implant Solutions',
-    label: 'SURGICAL GUIDE',
-    desc: 'CBCT-based digitally planned surgical guides for precise implant placement.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/surgical-guides',
-    img: imgSurgicalGuide,
-  },
-  {
-    id: 'printed-models-dies',
-    name: 'Printed Models & Dies',
-    cat: 'Models & Dies',
-    label: 'MODELS',
-    desc: 'High-accuracy 3D-printed study models for planning and communication.',
-    linkText: 'Explore →',
-    linkUrl: '/lab-services/products/printed-models-dies',
-    img: imgModels,
-  }
+// The seven products featured on the homepage, in display order.
+// `label` is the small badge shown on the card image.
+const FEATURED = [
+  { id: 'zirconia-crowns', label: 'ZIRCONIA' },
+  { id: 'dental-implant-restoration', label: 'IMPLANT CROWN' },
+  { id: 'all-on-x-hybrids', label: 'ALL-ON-X' },
+  { id: 'e-max-restorations', label: 'E.MAX CERAMIC' },
+  { id: 'surgical-guides', label: 'SURGICAL GUIDE' },
+  { id: 'night-guards', label: 'NIGHT GUARD' },
+  { id: 'zirconia-hybrid-custom-abutment', label: 'CUSTOM ABUTMENT' },
 ];
+
+const allProducts = FEATURED.map(({ id, label }) => {
+  const card = PRODUCT_CARDS.find((c) => c.id === id)!;
+  return {
+    id,
+    label,
+    name: PRODUCTS[id].name,
+    cat: PRODUCTS[id].cat,
+    desc: card.desc,
+    img: card.img,
+    linkText: 'Explore →',
+    linkUrl: `/lab-services/products/${id}`,
+  };
+});
 
 const renderProductCard = (p: any, isCarousel = false) => {
   return (
